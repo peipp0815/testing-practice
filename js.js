@@ -6,4 +6,12 @@ function capitalize(str) {
   }
 }
 
-export { capitalize };
+function reverseString(str) {
+  if (typeof str === "string") {
+    return str.split("").reverse().join("");
+  } else {
+    return str;
+  }
+}
+
+export { capitalize, reverseString };
