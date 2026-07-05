@@ -46,7 +46,7 @@ class Calculator {
 }
 
 function caesarCipher(str, shift) {
-  if (typeof str === "string") {
+  if (typeof str === "string" && typeof shift === "number") {
     return str
       .split("")
       .map((char) => {
@@ -67,7 +67,7 @@ function caesarCipher(str, shift) {
       })
       .join("");
   } else {
-    throw new Error("Not a string");
+    throw new Error("Not valid input");
   }
 }
 

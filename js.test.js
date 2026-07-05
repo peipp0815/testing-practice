@@ -34,7 +34,7 @@ test("calculator add 1 + 0.5 = 1.5", () => {
   expect(calc.add(1, 0.5)).toBeCloseTo(1.5);
 });
 test("calculator add strings", () => {
-  expect(() => calc.add("a", "b")).toThrow(Error);
+  expect(() => calc.add("a", "b")).toThrow("Not a number");
 });
 
 test("calculator subtract 1 - 4 = -3", () => {
@@ -44,7 +44,7 @@ test("calculator subtract 1 - 0.5 = 0.5", () => {
   expect(calc.subtract(1, 0.5)).toBeCloseTo(0.5);
 });
 test("calculator subtract strings", () => {
-  expect(() => calc.subtract("a", "b")).toThrow(Error);
+  expect(() => calc.subtract("a", "b")).toThrow("Not a number");
 });
 
 test("calculator divide 1 / 4 = 0.25", () => {
@@ -54,7 +54,7 @@ test("calculator divide 1 / 0.5 = 2", () => {
   expect(calc.divide(1, 0.5)).toBeCloseTo(2);
 });
 test("calculator divide strings", () => {
-  expect(() => calc.divide("a", "b")).toThrow(Error);
+  expect(() => calc.divide("a", "b")).toThrow("Not a number");
 });
 
 test("calculator multiply 1 * 4 = 4", () => {
@@ -64,7 +64,7 @@ test("calculator multiply 1 * 0.5 = 0.5", () => {
   expect(calc.multiply(1, 0.5)).toBeCloseTo(0.5);
 });
 test("calculator multiply strings", () => {
-  expect(() => calc.multiply("a", "b")).toThrow(Error);
+  expect(() => calc.multiply("a", "b")).toThrow("Not a number");
 });
 
 test("caesarCipher('abc', 1) returns 'bcd'", () => {
@@ -77,7 +77,10 @@ test("caesarCipher('Hello, World!', 3) returns 'Khoor, Zruog!'", () => {
   expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
 });
 test("caesarCipher(8, 3) throws error", () => {
-  expect(() => caesarCipher(8, 3)).toThrow;
+  expect(() => caesarCipher(8, 3)).toThrow("Not valid input");
+});
+test("caesarCipher(false, true) throws error", () => {
+  expect(() => caesarCipher(false, true)).toThrow("Not valid input");
 });
 
 const obj1 = {
@@ -97,4 +100,13 @@ test("analyzeArray(6) throws error", () => {
 });
 test("analyzeArray(true) throws error", () => {
   expect(() => analyzeArray(true)).toThrow("Not an array filled with numbers");
+});
+const obj2 = {
+  average: 2.5,
+  min: 1,
+  max: 4,
+  length: 4,
+};
+test("analyzeArray([1,2,3,4]) returns obj2", () => {
+  expect(analyzeArray([1, 2, 3, 4])).toMatchObject(obj2);
 });
