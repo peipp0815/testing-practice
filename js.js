@@ -72,7 +72,11 @@ function caesarCipher(str, shift) {
 }
 
 function analyzeArray(array) {
-  if (Array.isArray(array) && array.length > 0) {
+  if (
+    Array.isArray(array) &&
+    array.length > 0 &&
+    array.every((item) => typeof item === "number")
+  ) {
     return {
       average:
         array.reduce((total, current) => {

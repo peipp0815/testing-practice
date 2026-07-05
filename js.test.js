@@ -110,3 +110,6 @@ const obj2 = {
 test("analyzeArray([1,2,3,4]) returns obj2", () => {
   expect(analyzeArray([1, 2, 3, 4])).toMatchObject(obj2);
 });
+test("analyzeArray(['a']) throws error", () => {
+  expect(() => analyzeArray(["a"])).toThrow("Not an array filled with numbers");
+});
