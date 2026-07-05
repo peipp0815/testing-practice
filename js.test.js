@@ -1,4 +1,4 @@
-import { capitalize, reverseString, Calculator } from "./js";
+import { capitalize, reverseString, Calculator, caesarCipher } from "./js";
 
 test("capitalizes first letter of 'fan'", () => {
   expect(capitalize("fan")).toMatch("Fan");
@@ -59,4 +59,14 @@ test("calculator multiply 1 * 0.5 = 0.5", () => {
 });
 test("calculator multiply strings", () => {
   expect(() => calc.multiply("a", "b")).toThrow(Error);
+});
+
+test("caesarCipher('abc', 1) returns 'bcd'", () => {
+  expect(caesarCipher("abc", 1)).toBe("bcd");
+});
+test("caesarCipher('xyz', 3) returns 'abc'", () => {
+  expect(caesarCipher("xyz", 3)).toBe("abc");
+});
+test("caesarCipher('Hello, World!', 3) returns 'Khoor, Zruog!'", () => {
+  expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
 });
