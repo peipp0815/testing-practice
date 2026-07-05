@@ -70,3 +70,6 @@ test("caesarCipher('xyz', 3) returns 'abc'", () => {
 test("caesarCipher('Hello, World!', 3) returns 'Khoor, Zruog!'", () => {
   expect(caesarCipher("Hello, World!", 3)).toBe("Khoor, Zruog!");
 });
+test("caesarCipher(8, 3) throws error", () => {
+  expect(() => caesarCipher(8, 3)).toThrow;
+});

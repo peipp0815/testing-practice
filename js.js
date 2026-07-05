@@ -46,25 +46,29 @@ class Calculator {
 }
 
 function caesarCipher(str, shift) {
-  return str
-    .split("")
-    .map((char) => {
-      if (char >= "a" && char <= "z") {
-        // Calculate shifted position with wrap-around
-        const base = "a".charCodeAt(0);
-        const newCharCode = ((char.charCodeAt(0) - base + shift) % 26) + base;
-        return String.fromCharCode(newCharCode);
-      } else if (char >= "A" && char <= "Z") {
-        // For uppercase letters
-        const base = "A".charCodeAt(0);
-        const newCharCode = ((char.charCodeAt(0) - base + shift) % 26) + base;
-        return String.fromCharCode(newCharCode);
-      } else {
-        // Non-alphabetic characters remain unchanged
-        return char;
-      }
-    })
-    .join("");
+  if (typeof str === "string") {
+    return str
+      .split("")
+      .map((char) => {
+        if (char >= "a" && char <= "z") {
+          // Calculate shifted position with wrap-around
+          const base = "a".charCodeAt(0);
+          const newCharCode = ((char.charCodeAt(0) - base + shift) % 26) + base;
+          return String.fromCharCode(newCharCode);
+        } else if (char >= "A" && char <= "Z") {
+          // For uppercase letters
+          const base = "A".charCodeAt(0);
+          const newCharCode = ((char.charCodeAt(0) - base + shift) % 26) + base;
+          return String.fromCharCode(newCharCode);
+        } else {
+          // Non-alphabetic characters remain unchanged
+          return char;
+        }
+      })
+      .join("");
+  } else {
+    throw new Error("Not a string");
+  }
 }
 
 export { capitalize, reverseString, Calculator, caesarCipher };
