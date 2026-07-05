@@ -71,4 +71,20 @@ function caesarCipher(str, shift) {
   }
 }
 
-export { capitalize, reverseString, Calculator, caesarCipher };
+function analyzeArray(array) {
+  if (Array.isArray(array) && array.length > 0) {
+    return {
+      average:
+        array.reduce((total, current) => {
+          return total + current;
+        }, 0) / array.length,
+      min: array.reduce((min, c) => (c < min ? c : min), array[0]),
+      max: array.reduce((max, c) => (c > max ? c : max), array[0]),
+      length: array.length,
+    };
+  } else {
+    throw new Error("Not an array filled with numbers");
+  }
+}
+
+export { capitalize, reverseString, Calculator, caesarCipher, analyzeArray };

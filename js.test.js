@@ -1,4 +1,10 @@
-import { capitalize, reverseString, Calculator, caesarCipher } from "./js";
+import {
+  capitalize,
+  reverseString,
+  Calculator,
+  caesarCipher,
+  analyzeArray,
+} from "./js";
 
 test("capitalizes first letter of 'fan'", () => {
   expect(capitalize("fan")).toMatch("Fan");
@@ -72,4 +78,23 @@ test("caesarCipher('Hello, World!', 3) returns 'Khoor, Zruog!'", () => {
 });
 test("caesarCipher(8, 3) throws error", () => {
   expect(() => caesarCipher(8, 3)).toThrow;
+});
+
+const obj1 = {
+  average: 4,
+  min: 1,
+  max: 8,
+  length: 6,
+};
+test("analyzeArray([1,8,3,4,2,6]) returns obj1", () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6])).toMatchObject(obj1);
+});
+test("analyzeArray([]) throws error", () => {
+  expect(() => analyzeArray([])).toThrow("Not an array filled with numbers");
+});
+test("analyzeArray(6) throws error", () => {
+  expect(() => analyzeArray(6)).toThrow("Not an array filled with numbers");
+});
+test("analyzeArray(true) throws error", () => {
+  expect(() => analyzeArray(true)).toThrow("Not an array filled with numbers");
 });
